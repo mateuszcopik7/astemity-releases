@@ -36,7 +36,9 @@ env:
 
 jobs:
   mac:
-    runs-on: macos-latest
+    # Intel: na maszyny ARM kolejka potrafi przekroczyc limit czekania (2026-12-29).
+    # Program i tak wychodzi na oba procesory.
+    runs-on: macos-15-intel
     steps:
       - name: Zrodla whisper.cpp
         run: git clone -q --depth 1 --branch "v${{ inputs.version }}" https://github.com/ggml-org/whisper.cpp src
