@@ -36,7 +36,7 @@ env:
 
 jobs:
   mac:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Zrodla whisper.cpp
         run: git clone -q --depth 1 --branch "v${{ inputs.version }}" https://github.com/ggml-org/whisper.cpp src
